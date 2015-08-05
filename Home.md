@@ -1,1 +1,1 @@
-Welcome to the aprocom-server wiki!
+**Üdvözöllek az Apróhirdetés.com fejlesztőknek szánt dokumentációs oldalán!**
