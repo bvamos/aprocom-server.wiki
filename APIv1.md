@@ -1,4 +1,4 @@
-# AproAPI, verzió 1.0
+# ApróAPI, verzió 1.0
 
 Az Aprohirdetes.com REST API egy automatizálható felületet kínál az Aprohirdetes.com-on megjelenő tartalmak kezeléséhez.
 Ezen az oldalon megtalálhatod az API használatához szükséges információkat.
@@ -30,16 +30,18 @@ A használt értékek az alábbiak:
 
 -   **Sikeres kérést jelentő státuszok:**
 
-    200: A szerver a kerest sikeresen feldolgozta. Hibauzenet erkezhet a valaszban, de az nem feldolgozasi hibat jelent.
+    `200 OK` - A szerver a kerest sikeresen feldolgozta. Hibauzenet erkezhet a valaszban, de az nem feldolgozasi hibat jelent.
 
-    204: A szerver a kerest sikeresen feldolgozta, de a valasz üres.
+    `204 No Content` - A szerver a kerest sikeresen feldolgozta, de a valasz üres.
 -   **Hibás kérést jelentő státuszok:**
 
-    400: Hibas keres. Pl. nincs küldött adat egy POST keresben.
+    `400 Bad Request` - Hibas keres. Pl. nincs küldött adat egy POST keresben.
 
-    401: Azonositasi hiba. Vagy nincs Auth-Key HTTP Header, vagy az erteke nem megfelelo, esetleg nincs jogosultsag a meghivott eroforrashoz.
+    `401 Unauthorized` - Azonositasi hiba. Vagy nincs Auth-Key HTTP Header, vagy az erteke nem megfelelo.
 
-    500: Szerver oldali feldolgozasi hiba. Jelentsd nekem kerlek, es javitom!
+    `403 Forbidden` - Nincs jogosultsag a meghivott eroforrashoz.
+
+    `500 Server Error` - Szerver oldali feldolgozasi hiba. **Jelentsd nekem kerlek, es javitom!**
 
 ###Sikeres válasz
 
