@@ -5,19 +5,22 @@ Ezen az oldalon megtalálhatod az API használatához szükséges információka
 
 ##Erőforrások
 
-* hirdetés kezelése: új hirdetés feladása, hirdetés módosítása, hirdetés törlése, hirdetés hosszabítása
+* [[hirdetés kezelése|APIv1_hirdetesek]]: új hirdetés feladása, hirdetés módosítása, hirdetés törlése, hirdetés hosszabítása
 * képek kezelése: képek hozzáadása hirdetéshez, kép törlése
 
-##Kérések adatformátuma
+##Kérések
+Az erőforrásokat a `/api/` és az API verzió számával kell kezdeni. Példa egy valós kérésre:
 
-Ahol azt külön nem jelöljük, ott a kéréseknél az adatformátum JSON. 
+    GET https://www.aprohirdets.com/api/v1/hirdetesek
+
+Ahol azt külön nem jelöljük, ott a kéréseknél az adatformátum JSON, a karakter kódolás UTF8. 
 Ehhez az alábbi HTTP Header beállítása szükséges minden kérésnél:
 
-     Accept: application/json
+     Content-Type: application/json
      
 ##Válasz
 
-A válaszok szintén JSON formátumban érkeznek, amit a `Content-Type: application/json` fejléc jelez.
+A válaszok szintén JSON formátumban érkeznek, amit az `Accept: application/json` fejléccel kell kérni, és a válaszban a `Content-Type: application/json` fejléc jelez.
 A szerver által küldött válaszok igény esetén tömörítve vannak, erre utal a `Content-Encoding: gzip` HTTP Header.
 
 ###HTTP státuszok
@@ -25,21 +28,22 @@ A szerver által küldött válaszok igény esetén tömörítve vannak, erre ut
 Az API a standard HTTP status értékekkel jelzi a kérések feldolgozásának eredményét.
 A használt értékek az alábbiak:
 
-*   Sikeres kerest jelento statuszok:
+-   **Sikeres kérést jelentő státuszok:**
 
     200: A szerver a kerest sikeresen feldolgozta. Hibauzenet erkezhet a valaszban, de az nem feldolgozasi hibat jelent.
 
     204: A szerver a kerest sikeresen feldolgozta, de a valasz üres.
-* Hibas kerest jelento statuszok:
+-   **Hibás kérést jelentő státuszok:**
 
     400: Hibas keres. Pl. nincs küldött adat egy POST keresben.
+
     401: Azonositasi hiba. Vagy nincs Auth-Key HTTP Header, vagy az erteke nem megfelelo, esetleg nincs jogosultsag a meghivott eroforrashoz.
 
     500: Szerver oldali feldolgozasi hiba. Jelentsd nekem kerlek, es javitom!
 
-###Sikeres valasz
+###Sikeres válasz
 
-Sikeres valasz eseten a JSON formatumu valasz igy nez ki:
+Sikeres válasz esetén a JSON formátumú válasz így néz ki:
 
     {
         "success": true,
@@ -57,13 +61,13 @@ Sikeres valasz eseten a JSON formatumu valasz igy nez ki:
         }
     }
     
-Mezok jelentese:
+**Mezők jelentése:**
 
 * success: true, ha az API hivas sikeres, ha valami hiba tortent, akkor false
 * errors tömb: sikeres hivas eseten a figyelmezteteseket tartalmazza. Pl. tul hosszu egy mezo, ezert levagtuk a veget
 * data objektum: az API hivas valaszanak adattartalma
 
-###Sikertelen valasz
+###Sikertelen válasz
 
 Sikertelen valasz eseten a JSON formatumu valasz igy nez ki:
 
@@ -83,7 +87,7 @@ Sikertelen valasz eseten a JSON formatumu valasz igy nez ki:
         }
     }
 
-Mezok jelentese:
+**Mezők jelentése:**
 
 * success: true, ha az API hivas sikeres, ha valami hiba tortent, akkor false
 * errors tömb: sikertelen hivas eseten a hibauzeneteket tartalmazza. Mezoi:
@@ -91,7 +95,7 @@ Mezok jelentese:
 ** hibaUzenet (string): hibauzenet
 * data objektum: az API hivas valaszanak adattartalma
 
-##Azonositas
+##Azonosítás
 
 Az API hasznalatahoz a felhasznalonak minden keresnel azonositania kell magat.
 Ehhez minden regisztralt felhasznalo generalhat maganak egy un. API Key-t a
@@ -107,8 +111,3 @@ Pelda authentikalt hivasra:
 
 Ha az azonositas sikertelen, a valasz HTTP statusza 401.
 
-<hr/>
-
-##Hirdetes feladasa
-
-    POST /api/v1/hirdetesek
