@@ -62,3 +62,8 @@ A hirdeto objektum mezői:
         }
       }     
     }
+
+#Kategóriák listája
+
+
+#Helységek listája
