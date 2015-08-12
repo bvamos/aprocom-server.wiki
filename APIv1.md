@@ -1,34 +1,41 @@
-# AproAPI
-Az Aprohirdetes.com REST API egy automatizalhato feluletet kinal az Aprohirdetes.com-on megjeleno hirdetesek kezelesehez:
-* hirdetes feladasa, modositasa, torlese, hosszabitasa
-* kepek kezelese
+# AproAPI, verzió 1.0
 
-Ezen az oldalon megtalalhatod az API hasznalatahoz szukseges informaciokat.
+Az Aprohirdetes.com REST API egy automatizálható felületet kínál az Aprohirdetes.com-on megjelenő tartalmak kezeléséhez.
+Ezen az oldalon megtalálhatod az API használatához szükséges információkat.
 
-##Keresek adatformatuma
+##Erőforrások
 
-Ahol azt kulon nem jeloljuk, ott a kereseknel adatformatum JSON. 
-Ehhez az alabbi HTTP Header beallitasa szukseges:
+* hirdetés kezelése: új hirdetés feladása, hirdetés módosítása, hirdetés törlése, hirdetés hosszabítása
+* képek kezelése: képek hozzáadása hirdetéshez, kép törlése
+
+##Kérések adatformátuma
+
+Ahol azt külön nem jelöljük, ott a kéréseknél az adatformátum JSON. 
+Ehhez az alábbi HTTP Header beállítása szükséges minden kérésnél:
 
      Accept: application/json
      
-##Valasz
+##Válasz
 
-A valaszok szinten JSON formatumban erkeznek, amit a `Content-Type: application/json` fejlec jelez.
-A szerver altal kuldott valaszok tomoritve vannak, erre utal a `Content-Encoding: gzip` HTTP Header.
+A válaszok szintén JSON formátumban érkeznek, amit a `Content-Type: application/json` fejléc jelez.
+A szerver által küldött válaszok igény esetén tömörítve vannak, erre utal a `Content-Encoding: gzip` HTTP Header.
 
-###HTTP statuszok
+###HTTP státuszok
 
-Az API a standard HTTP status ertekekkel jelzi a keresek feldolgozasanak eredmenyet.
-A hasznalt ertekek az alabbiak:
+Az API a standard HTTP status értékekkel jelzi a kérések feldolgozásának eredményét.
+A használt értékek az alábbiak:
 
-* Sikeres kerest jelento statuszok:
-** 200: A szerver a kerest sikeresen feldolgozta. Hibauzenet erkezhet a valaszban, de az nem feldolgozasi hibat jelent.
-** 204: A szerver a kerest sikeresen feldolgozta, de a valasz üres.
+*   Sikeres kerest jelento statuszok:
+
+    200: A szerver a kerest sikeresen feldolgozta. Hibauzenet erkezhet a valaszban, de az nem feldolgozasi hibat jelent.
+
+    204: A szerver a kerest sikeresen feldolgozta, de a valasz üres.
 * Hibas kerest jelento statuszok:
-** 400: Hibas keres. Pl. nincs küldött adat egy POST keresben.
-** 401: Azonositasi hiba. Vagy nincs Auth-Key HTTP Header, vagy az erteke nem megfelelo, esetleg nincs jogosultsag a meghivott eroforrashoz.
-** 500: Szerver oldali feldolgozasi hiba. Jelentsd nekem kerlek, es javitom!
+
+    400: Hibas keres. Pl. nincs küldött adat egy POST keresben.
+    401: Azonositasi hiba. Vagy nincs Auth-Key HTTP Header, vagy az erteke nem megfelelo, esetleg nincs jogosultsag a meghivott eroforrashoz.
+
+    500: Szerver oldali feldolgozasi hiba. Jelentsd nekem kerlek, es javitom!
 
 ###Sikeres valasz
 
