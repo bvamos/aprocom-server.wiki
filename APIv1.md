@@ -5,7 +5,7 @@ Ezen az oldalon megtalálhatod az API használatához szükséges információka
 
 ##Erőforrások
 
-* [[hirdetés kezelése|APIv1_hirdetesek]]: új hirdetés feladása, hirdetés módosítása, hirdetés törlése, hirdetés hosszabítása
+* [[hirdetés kezelése|APIv1-Hirdetések]]: új hirdetés feladása, hirdetés módosítása, hirdetés törlése, hirdetés hosszabítása
 * képek kezelése: képek hozzáadása hirdetéshez, kép törlése
 
 ##Kérések
