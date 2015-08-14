@@ -64,7 +64,94 @@ A hirdeto objektum mezői:
     }
 
 #Kategóriák listája
+Az alábbi lista tartalmazza a kategóriák kódjait, amiket az API hivásokban kell használni.
 
+* Bazár: bazar
+  * Vegyes: vegyes
+  * Lakberendezés: lakberendezes
+  * Ruha, kiegeszítő: ruha
+  * Könyv, CD, DVD: konyv-cd-dvd
+  * Építőanyag: epitoanyag
+  * Műtárgy: mutargy
+  * Ingyen elvihető: ingyen-elviheto
+* Ingatlan: ingatlan
+  * Lakás: lakas
+  * Ház: haz
+  * Építési telek: epitesi-telek
+  * Albérlet: alberlet
+  * Iroda, üzlethelyiség: iroda-uzlethelyiseg
+  * Egyéb bérlemény: egyeb-berlemeny
+  * Nyaraló: nyaralo
+  * Garázs: garazs
+  * Szántó, kiskert: szanto-kiskert
+  * Szolgáltatás: ingatlan-szolgaltatas
+* Jármű: jarmu
+  * Személyautó: szemelyauto
+  * Kishaszon: kishaszon
+  * Haszonjármű: haszonjarmu
+  * Pótkocsi, utánfutó: potkocsi-utanfuto
+  * Motor: motor
+  * Busz: busz
+  * Lakókocsi: lakokocsi
+  * Alkatrész: alkatresz
+  * Gumi, felni: gumi-felni
+  * Hajó: hajo
+* Állás, munka: allas
+  * Ipari: allas-ipari
+  * Kereskedelmi: kereskedelmi
+  * Szellemi: szellemi
+  * Távmunka: tavmunka
+  * Diákmunka: diakmunka
+  * Egyéb: allas-egyeb
+  * Tanítás: tanitas
+  * Szolgáltatás: allas-szolgaltatas
+  * Vállalkozás: vallalkozas
+* Baba, mama: baba-mama
+  * Babakocsi: babakocsi
+  * Bababútor, kellék: bababutor
+  * Babakocsi, hordozó: babakocsi-hordozo
+  * Babaruha: babaruha
+  * Kismama ruha: kismamaruha
+  * Játék: gyerekjatek
+  * Egyéb: baba-mama-egyeb
+* Szabadidő: szabadido
+  * Fényképezés: fenykepezes
+  * Sportszer: sportszer
+  * Hangszer: hangszer
+  * Nyaralás: nyaralas
+  * Életmód: eletmod
+  * Kerékpár: kerekpar
+* Számítástechnika: szamitastechnika
+  * Alkatrész: alkatresz
+  * Szoftver: szoftver
+  * Hardver: hardver
+  * Szolgáltatás: szamitastechnika-szolgaltatas
+  * Internet: internet
+  * Játékkonzol: jatekkonzol
+* Elektronikai cikk: elekronika
+  * Audio: audio
+  * Video: video
+  * Telefon: telefon
+  * Tablet: tablet
+* Gépek: gepek
+  * Háztartási gép: haztartasi-gep
+  * Munkagép: munkagep
+  * Szerszám: szerszam
+* Oktatás: oktatas
+  * Tanfolyam: tanfolyam
+  * Korrepetálás: korrepetalas
+  * Egyéb: oktatas-egyeb
+* Állat, Növény: allat-noveny
+  * Háziállat: haziallat
+  * Haszonállat: haszonallat
+  * Növény: noveny
+* Ideiglenes: ideiglenes
+  * Adó 1%: ado-1-szazaleka
+  * Valentin nap: valentin-nap
+  * Farsang: farsang
+  * Húsvét: husvet
+  * Karácsony: karacsony
+  * Szilveszter: szilveszter
 
 #Helységek listája
 Az alábbi lista tartalmazza a helységek kódjait, amiket az API hivásokban kell használni.
