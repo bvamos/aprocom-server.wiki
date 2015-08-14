@@ -30,18 +30,18 @@ A használt értékek az alábbiak:
 
 -   **Sikeres kérést jelentő státuszok:**
 
-    `200 OK` - A szerver a kerest sikeresen feldolgozta. Hibauzenet erkezhet a valaszban, de az nem feldolgozasi hibat jelent.
+    `200 OK` - A szerver a kérést sikeresen feldolgozta. Hibaüzenet érkezhet a válaszban, de az nem feldolgozási hibát jelent.
 
-    `204 No Content` - A szerver a kerest sikeresen feldolgozta, de a valasz üres.
+    `204 No Content` - A szerver a kérést sikeresen feldolgozta, de a válasz üres.
 -   **Hibás kérést jelentő státuszok:**
 
-    `400 Bad Request` - Hibas keres. Pl. nincs küldött adat egy POST keresben.
+    `400 Bad Request` - Hibás kérés. Pl. nincs küldött adat egy POST kérésben.
 
-    `401 Unauthorized` - Azonositasi hiba. Vagy nincs Auth-Key HTTP Header, vagy az erteke nem megfelelo.
+    `401 Unauthorized` - Azonosítási hiba. Vagy nincs Auth-Key HTTP Header, vagy az értéke nem megfelelő.
 
-    `403 Forbidden` - Nincs jogosultsag a meghivott eroforrashoz.
+    `403 Forbidden` - Nincs jogosultság a meghívott erőforráshoz.
 
-    `500 Server Error` - Szerver oldali feldolgozasi hiba. **Jelentsd nekem kerlek, es javitom!**
+    `500 Server Error` - Szerver oldali feldolgozási hiba. **Jelentsd nekem kérlek, és javítom!**
 
 ###Sikeres válasz
 
@@ -65,15 +65,13 @@ Sikeres válasz esetén a JSON formátumú válasz így néz ki:
     
 **Mezők jelentése:**
 
-* success: true, ha az API hivas sikeres, ha valami hiba tortent, akkor false
-* errors tömb: sikeres hivas eseten a figyelmezteteseket tartalmazza. Pl. tul hosszu egy mezo, ezert levagtuk a veget
-* data objektum: az API hivas valaszanak adattartalma
+* success: true, ha az API hívás sikeres, ha valami hiba történt, akkor false
+* errors tömb: sikeres hivás esetén a **figyelmeztetéseket** tartalmazza. Pl. túl hosszú egy mező, ezért levágtuk a végét
+* data objektum: az API hívás válaszának adattartalma
 
 ###Sikertelen válasz
 
-Sikertelen valasz eseten a JSON formatumu valasz igy nez ki:
-
-    
+Sikertelen válasz esetén a JSON formátumú válasz így néz ki:
 
     {
         "success": false,
@@ -91,25 +89,25 @@ Sikertelen valasz eseten a JSON formatumu valasz igy nez ki:
 
 **Mezők jelentése:**
 
-* success: true, ha az API hivas sikeres, ha valami hiba tortent, akkor false
-* errors tömb: sikertelen hivas eseten a hibauzeneteket tartalmazza. Mezoi:
-** hibaKod (int): hibauzenet azonositoja
-** hibaUzenet (string): hibauzenet
-* data objektum: az API hivas valaszanak adattartalma
+* success: true, ha az API hívás sikeres, ha valami hiba történt, akkor false
+* errors tömb: sikertelen hívás esetén a hibaüzeneteket tartalmazza. Mezői:
+  * hibaKod (int): hibaüzenet azonosítója
+  * hibaUzenet (string): hibaüzenet
+* data objektum: az API hívás válaszának adattartalma
 
 ##Azonosítás
 
-Az API hasznalatahoz a felhasznalonak minden keresnel azonositania kell magat.
-Ehhez minden regisztralt felhasznalo generalhat maganak egy un. API Key-t a
+Az API használatához a felhasználónak minden kérésnél azonosítania kell magát.
+Ehhez minden regisztrált felhasználó generálhat magának egy ún. API Key-t a
 https://www.aprohirdetes.com/felhasznalo/beallitasok oldalon.
-Az azonositas egy erre a celra bevezetett HTTP Header mezo segitsegevel tortenik, 
+Az azonosítás egy erre a célra bevezetett HTTP Header mező segítségével történik, 
 aminek a neve _Auth-Key_.
 
-Pelda authentikalt hivasra:
+Példa authentikált hívásra:
 
     GET /api/v1/hirdetesek HTTP/1.1
     Host: www.aprohirdetes.com
     Auth-Key: xxxxx
 
-Ha az azonositas sikertelen, a valasz HTTP statusza 401.
+Ha az azonosítas sikertelen, a válasz HTTP státusza `401`.
 
